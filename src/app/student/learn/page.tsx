@@ -45,7 +45,7 @@ function Player() {
       </aside>
       <div className="flex-1 flex flex-col">
         <div className="bg-black">
-          <video ref={videoRef} src={SAMPLE_VIDEO} className="w-full aspect-video" controls />
+          <video ref={videoRef} src={lesson.video || SAMPLE_VIDEO} className="w-full aspect-video" controls key={lessonId} />
         </div>
         <div className="h-12 flex items-center justify-between px-4 border-b border-white/10">
           <div className="text-sm"><span className="text-[#3ECBFF]">{mod.num}</span> | {lesson.title}</div>

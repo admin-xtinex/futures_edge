@@ -7,14 +7,14 @@ export default function CurriculumPage() {
     { num: "05", title: "Practical Training and Assessment", hours: "2" },
   ];
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="text-4xl font-semibold mb-4">Course Curriculum</h1>
-      <p className="text-muted mb-10">5 modules · approximately 10 hours</p>
-      <div className="space-y-4">
+    <div className="max-w-2xl mx-auto px-6 py-16">
+      <h1 className="text-3xl font-semibold mb-2">Course Curriculum</h1>
+      <p className="text-[#B4BCCB] mb-8">5 modules · ~10 hours</p>
+      <div className="space-y-3">
         {modules.map((m) => (
-          <div key={m.num} className="flex items-center justify-between p-5 border border-border rounded-xl bg-card">
-            <div className="flex items-center gap-4"><span className="text-cyan font-mono text-sm">{m.num}</span><span className="font-medium">{m.title}</span></div>
-            <span className="text-sm text-muted">{m.hours} hours</span>
+          <div key={m.num} className="flex justify-between items-center p-4 border border-white/10 rounded-xl bg-[#0A0E1E]">
+            <div className="flex items-center gap-3"><span className="text-[#3ECBFF] text-sm font-mono">{m.num}</span><span>{m.title}</span></div>
+            <span className="text-sm text-[#B4BCCB]">{m.hours}h</span>
           </div>
         ))}
       </div>

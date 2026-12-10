@@ -1,17 +1,22 @@
+import Link from "next/link";
+
 export default function PricingPage() {
+  const tiers = [
+    { name: "Market Analysis Only", desc: "Educational course + Xora Market Analysis" },
+    { name: "Binance Integration", desc: "Course + Binance connection + manual trade handling" },
+    { name: "Automated Trading", desc: "Course + full automated trading mode" },
+  ];
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16">
-      <h1 className="text-4xl font-semibold tracking-tight mb-4">Pricing</h1>
-      <p className="text-muted mb-10 max-w-2xl">Package Total = Course Fee + Selected Xora Monthly Subscription. Prices are admin-configurable.</p>
+    <div className="max-w-4xl mx-auto px-6 py-16">
+      <h1 className="text-4xl font-semibold mb-4">Pricing</h1>
+      <p className="text-muted mb-10">Course fee is fixed. Xora subscription is configurable.</p>
       <div className="grid md:grid-cols-3 gap-6">
-        {["Market Analysis Only","Binance Integration + Manual","Automated Trading"].map((name) => (
-          <div key={name} className="border border-border rounded-2xl p-6 bg-card/40">
-            <h2 className="text-xl font-medium mb-4">{name}</h2>
-            <div className="text-sm space-y-2 mb-6">
-              <div className="flex justify-between"><span className="text-muted">Course Fee</span><span>₹4,999</span></div>
-              <div className="flex justify-between"><span className="text-muted">Xora (1 month)</span><span>Configurable</span></div>
-            </div>
-            <button className="w-full py-2.5 rounded-full border border-cyan text-cyan text-sm">Select Package</button>
+        {tiers.map((t) => (
+          <div key={t.name} className="p-6 border border-border rounded-2xl bg-card">
+            <h2 className="font-medium text-lg mb-2">{t.name}</h2>
+            <p className="text-sm text-muted mb-6">{t.desc}</p>
+            <div className="text-sm mb-4">Course: ₹4,999</div>
+            <Link href="/register" className="block text-center py-2.5 rounded-full bg-cyan text-background text-sm font-medium">Get Started</Link>
           </div>
         ))}
       </div>
